@@ -48,7 +48,31 @@ from sklearn.model_selection import train_test_split
 x_train, x_test, y_train, y_test = train_test_split(x,y,test_size=0.1,random_state=42)
 
 from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.ensemble import RandomForestRegressor
 
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+models = [("LinearRegression", LinearRegression()),
+          ("DecisionTreeRegressor", DecisionTreeRegressor()),
+          ("KNeighborsRegressor", KNeighborsRegressor()),
+          ("RandomForest Regression", RandomForestRegressor())]
+
+for i,model in models:
+    print(i)
+    print("-------------------------------------")
+    model.fit(x_train,y_train)
+    y_predict = model.predict(x_test)
+    print("mean_absolute_error", mean_absolute_error(y_test,y_predict))
+    print("mean_squared error", mean_squared_error(y_test,y_predict))
+    print("r2 score", r2_score(y_test,y_predict)*100)
+    print()
+
+
+
+
+'''
 lr = LinearRegression()
 
 lr.fit(x_train,y_train)
@@ -61,7 +85,7 @@ accurary = r2_score(y_test,y_predict) * 100
 
 print(accurary)
 
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
 
 mae = mean_absolute_error(y_test, y_predict)
 
@@ -76,3 +100,7 @@ print("MAE:", mae)
 print("MSE:", mse)
 print("RMSE:", rmse)
 print("R2 Score:", r2 * 100)
+
+'''
+
+
